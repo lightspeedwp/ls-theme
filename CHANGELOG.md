@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-12-03
+
+### Fixed
+
+- Header navigation: the Work, Services, Solutions, Insights and About labels now link to their landing pages. Hover still opens each menu, and a chevron button opens it for keyboard and touch users. ([#207](https://github.com/lightspeedwp/ls-theme/pull/207), LSA-282)
+- Homepage Featured Work: the three case studies now sit side by side above 800px, even if the grid is changed in the Site Editor. They still stack at 800px and below. ([#207](https://github.com/lightspeedwp/ls-theme/pull/207), LSA-282)
+- Homepage Featured Work: "View project" now sits at the bottom of every card, the same distance from the edge, so the links line up across the row. ([#207](https://github.com/lightspeedwp/ls-theme/pull/207), LSA-282)
+
+### Changed
+
+- `patterns/sections/testimonial-featured-split.php`: the first featured testimonial is now African Safari Consultants (Vanessa Ratcliffe, Business Partner at African Safaris) instead of xneelo, with the African Safari Consultants logo, her existing client quote and photo, the African Safari Consultants home page screenshot and a View Website link to africansafaris.com. The Safari Partners card is unchanged. ([#192](https://github.com/lightspeedwp/ls-theme/pull/192), LSA-223)
+- `patterns/sections/logo-marquee.php`: the xneelo logo is replaced by African Safaris NZ and FISA is added at the end, so the marquee shows seven client logos. Both new logos are a single image used for the light and dark versions, because the media library has no separate dark version of either. ([#192](https://github.com/lightspeedwp/ls-theme/pull/192), LSA-223)
+
+---
+
 ## [1.0.0] - 2026-11-02
 
 ### ⚠️ BREAKING CHANGES
@@ -585,5 +600,6 @@ This is the first stable release. It replaces the 0.1.0 scaffold with a full sit
 
 ---
 
-[Unreleased]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lightspeedwp/ls-theme/releases/tag/v1.0.0
