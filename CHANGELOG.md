@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased] — Link the header menu labels and keep Featured Work three across on desktop
+
+### Fixed
+
+- Header navigation: the Work, Services, Solutions, Insights and About labels now link to their landing pages. Hover still opens each menu, and a chevron button opens it for keyboard and touch users.
+- Homepage Featured Work: the three case studies now sit side by side above 800px, even if the grid is changed in the Site Editor. They still stack at 800px and below.
+
+---
+
 ## [Unreleased] — Remove xneelo from the featured testimonial and the logo marquee (LSA-223)
 
 ### Changed

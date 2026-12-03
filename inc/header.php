@@ -80,6 +80,46 @@ function ls_theme_resolve_portable_navigation_ref( $parsed_block ) {
 add_filter( 'render_block_data', 'ls_theme_resolve_portable_navigation_ref' );
 
 /**
+ * Makes each header mega-menu label a link to its section's landing page.
+ *
+ * Ollie Menu Designer's mega-menu block renders its label as a plain toggle button unless the item
+ * has a `url` attribute. With a URL, the label becomes a link to that page and a separate chevron
+ * button opens the panel (for keyboard and touch users), while hover still opens it as before.
+ * The items live in the "Main Navigation" wp_navigation post (database, one copy per environment),
+ * so the URLs are filled in here, keyed by each item's template-part slug, instead of by a manual
+ * edit on every site. A URL set on an item in the Site Editor is left as it is.
+ *
+ * @param array $parsed_block The block being rendered.
+ * @return array The (possibly modified) block.
+ */
+function ls_theme_link_mega_menu_labels( $parsed_block ) {
+	if ( 'ollie/mega-menu' !== ( $parsed_block['blockName'] ?? '' ) ) {
+		return $parsed_block;
+	}
+
+	if ( ! empty( $parsed_block['attrs']['url'] ) ) {
+		return $parsed_block;
+	}
+
+	$landing_pages = array(
+		'work-mega-menu'      => '/work/',
+		'services-mega-menu'  => '/services/',
+		'solutions-mega-menu' => '/solutions/',
+		'insights-mega-menu'  => '/blog/',
+		'about-mega-menu'     => '/about/',
+	);
+
+	$slug = $parsed_block['attrs']['menuSlug'] ?? '';
+
+	if ( isset( $landing_pages[ $slug ] ) ) {
+		$parsed_block['attrs']['url'] = home_url( $landing_pages[ $slug ] );
+	}
+
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'ls_theme_link_mega_menu_labels' );
+
+/**
  * Hides the "Pricing" mega menu from the header navigation until the pricing pages are ready.
  *
  * The item lives in the "Main Navigation" wp_navigation post (database, one copy per environment),

@@ -58,6 +58,31 @@
   .ls-featured-work-card__divider {
     align-self: stretch;
   }
+
+  /*
+   * Desktop three-across row, held in CSS as well as in the block markup. The pattern's
+   * post-template sets {"layout":{"type":"grid","columnCount":3}}, but that attribute is lost if
+   * the Query Loop is switched to "List view" in the Site Editor, or if a stored copy of the
+   * homepage template drops it. The post-template then renders as a flow layout and the three
+   * cards stack on desktop, which is what happened on the live site. This rule keeps the row at
+   * three columns above the homepage's 800px card-row breakpoint
+   * (src/scss/structural/homepage-card-rows.scss) whatever layout the block was saved with.
+   * The gap matches the grid's own default (the global block gap), and the flow layout's
+   * margin between items is cleared so the cards line up across the row.
+   *
+   * JSON limitation: no block attribute can make a layout survive being changed in the editor.
+   */
+  @media (min-width: 801px) {
+    > .wp-block-post-template {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--wp--style--block-gap);
+
+      > li {
+        margin-block: 0;
+      }
+    }
+  }
 }
 
 /*
