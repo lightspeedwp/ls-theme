@@ -60,6 +60,25 @@
   }
 
   /*
+   * "View project" sits at the bottom of every card, the same distance from the card's edge. The
+   * cards in a row are already equal height, but the content column only grows as tall as its
+   * own text, so the link ended wherever the excerpt and tags did. The content column now fills
+   * the rest of the card, and the link's auto top margin takes up the spare space above it. The
+   * Work archive does the same for its own cards, scoped to `.ls-work-card`
+   * (src/scss/structural/work-project-card.scss).
+   *
+   * JSON limitation: flex-grow on a flex child and an auto margin have no block-attribute
+   * equivalent.
+   */
+  .ls-card-case-study__content {
+    flex: 1 1 auto;
+  }
+
+  .ls-card-case-study__link {
+    margin-block-start: auto;
+  }
+
+  /*
    * Desktop three-across row, held in CSS as well as in the block markup. The pattern's
    * post-template sets {"layout":{"type":"grid","columnCount":3}}, but that attribute is lost if
    * the Query Loop is switched to "List view" in the Site Editor, or if a stored copy of the

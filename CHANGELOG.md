@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Header navigation: the Work, Services, Solutions, Insights and About labels now link to their landing pages. Hover still opens each menu, and a chevron button opens it for keyboard and touch users.
 - Homepage Featured Work: the three case studies now sit side by side above 800px, even if the grid is changed in the Site Editor. They still stack at 800px and below.
+- Homepage Featured Work: "View project" now sits at the bottom of every card, the same distance from the edge, so the links line up across the row.
 
 ([#207](https://github.com/lightspeedwp/ls-theme/pull/207))
 
