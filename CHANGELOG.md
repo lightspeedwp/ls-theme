@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Page loading: headings and body text no longer jump when the Lexend and Manrope web fonts finish loading. A size-matched fallback font is used until then, which removes the layout shift on pages such as About History (about 0.21 down to 0 on mobile). ([#211](https://github.com/lightspeedwp/ls-theme/pull/211), LSA-263)
+
 ---
 
 ## [1.0.1] - 2026-12-03
