@@ -138,6 +138,7 @@ function ls_theme_setup() {
 	add_editor_style( 'assets/css/testimonial-cards.css' );
 	add_editor_style( 'assets/css/logo-marquee.css' );
 	add_editor_style( 'assets/css/referral-sections.css' );
+	add_editor_style( 'assets/css/font-fallbacks.css' );
 }
 add_action( 'after_setup_theme', 'ls_theme_setup' );
 
