@@ -721,6 +721,13 @@ function ls_theme_get_effect_styles( $context = 'front' ) {
 				return is_page( array( 'contact', 'about' ) );
 			},
 		),
+		// Size-matched system fallbacks for Lexend and Manrope, so the swap to the web font does not
+		// re-wrap headings or move content. Needed on every page, so it loads without a condition.
+		'font-fallbacks'            => array(
+			'handle'   => 'ls-theme-font-fallbacks',
+			'path'     => 'assets/css/font-fallbacks.css',
+			'contexts' => array( 'front', 'editor' ),
+		),
 		// The popup form styling (Popup Maker popups render on every page, so this loads without a
 		// condition): the Gravity Forms colour, size and spacing mapping, the required-asterisk colour
 		// and the scrolling card, scoped to the Popup Form Shell pattern's `.ls-popup-form` class.
