@@ -54,6 +54,9 @@ require get_template_directory() . '/inc/archive-query.php';
 /** Loads the phase-page body class used to drive the Journey Phases nav's active state */
 require get_template_directory() . '/inc/phase-page-body-class.php';
 
+/** Loads the noindex rule for taxonomy-filter URLs (Work and Blog filters) */
+require get_template_directory() . '/inc/filter-urls-noindex.php';
+
 /**
  * Sets up theme supports.
  */

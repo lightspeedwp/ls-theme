@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Work and Blog filter pages: URLs opened through the taxonomy filter, such as `/work/?query-0-page=1&filter-0-project-group=woocommerce`, are now marked `noindex, follow` for search engines. Their canonical already pointed at the clean page. This keeps the filtered copies out of search results. Added in `inc/filter-urls-noindex.php`. (LSA-263, [#210](https://github.com/lightspeedwp/ls-theme/pull/210))
 - Page loading: headings and body text no longer jump when the Lexend and Manrope web fonts finish loading. A size-matched fallback font is used until then, which removes the layout shift on pages such as About History (about 0.21 down to 0 on mobile). ([#211](https://github.com/lightspeedwp/ls-theme/pull/211), LSA-263)
 
 ---
