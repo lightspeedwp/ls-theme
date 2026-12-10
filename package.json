@@ -24,7 +24,7 @@
 		"@types/node": "^26.1.2",
 		"@wordpress/stylelint-config": "^26.1.0",
 		"ajv": "^8.17.1",
-		"dotenv": "^17.4.2",
+		"dotenv": "^18.0.10",
 		"glob": "^15.0.3",
 		"lefthook": "^2.2.2",
 		"sass": "^1.99.0",
