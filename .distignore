@@ -1,0 +1,4 @@
+tests/
+.agents/
+.claude/
+.specify/

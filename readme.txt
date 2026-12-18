@@ -3,7 +3,7 @@ Contributors: LightSpeed
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,9 @@ LightSpeed Theme is a custom WordPress block theme built by LightSpeed.
 This file is a light distribution placeholder. See README.md for full developer documentation.
 
 == Changelog ==
+
+= 1.1.1 =
+* Changed: a deploy config now leaves test and development folders out of the deployed theme, so the release can be deployed with the hosting tooling. No functional change.
 
 = 1.1.0 =
 * New: light/dark mode switcher in the header, footer and mobile menu (needs LightSpeed Site Plugin 1.0.1 or newer).

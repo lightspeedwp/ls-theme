@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.1] - 2026-12-18
+
+### Changed
+
+- Added a `.distignore` that leaves `tests/` and the development folders `.agents/`, `.claude/` and `.specify/` out of the deployed theme, so the hosting deploy tool no longer blocks the release on the Playwright test files. No functional change. See LSA-186.
+
+---
+
 ## [1.1.0] - 2026-12-18
 
 ### Added
