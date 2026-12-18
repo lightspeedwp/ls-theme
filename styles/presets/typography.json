@@ -10,7 +10,7 @@
                 {
                     "name": "Lexend",
                     "slug": "heading",
-                    "fontFamily": "Lexend, sans-serif",
+                    "fontFamily": "Lexend, \"Lexend Fallback\", sans-serif",
                     "fontFace": [
                         {
                             "fontFamily": "Lexend",
@@ -89,7 +89,7 @@
                 {
                     "name": "Manrope",
                     "slug": "body",
-                    "fontFamily": "Manrope, sans-serif",
+                    "fontFamily": "Manrope, \"Manrope Fallback\", sans-serif",
                     "fontFace": [
                         {
                             "fontFamily": "Manrope",
@@ -186,12 +186,12 @@
                 {
                     "name": "Legacy Primary (Lexend)",
                     "slug": "primary",
-                    "fontFamily": "Lexend, sans-serif"
+                    "fontFamily": "Lexend, \"Lexend Fallback\", sans-serif"
                 },
                 {
                     "name": "Legacy Secondary (Manrope)",
                     "slug": "secondary",
-                    "fontFamily": "Manrope, sans-serif"
+                    "fontFamily": "Manrope, \"Manrope Fallback\", sans-serif"
                 }
             ],
             "fontSizes": [

@@ -1,0 +1,84 @@
+/********** Size-matched fallback fonts for Lexend and Manrope **********/
+
+/*
+ * Lexend (headings) and Manrope (body) are self-hosted with `font-display: swap`, so the browser
+ * paints the first frame in a system font and then swaps the web font in. Those system fonts are
+ * wider or narrower than the web fonts, so headings re-wrap and everything below them moves when
+ * the swap lands. That is the layout shift on pages with a large heading beside a button row, such
+ * as the About History hero.
+ *
+ * Each face below is a local system font resized to match the web font: `size-adjust` scales the
+ * glyph widths to the web font's average width, and the ascent and descent overrides (the web
+ * font's own values divided by that scale) keep the line box the same height. The font stacks in
+ * styles/presets/typography.json list "Lexend Fallback" and "Manrope Fallback" straight after the
+ * web font, so the fallback is only used while the web font loads.
+ *
+ * The values come from the font files' own metrics (average glyph width over a typical English
+ * letter mix, ascent, descent and line gap), measured against Arial and Arial Bold. If a font file
+ * is replaced, work the figures out again.
+ */
+
+// Lexend, regular weights (200-500), against Arial.
+// JSON limitation: theme.json fontFace wraps every src in url() so it cannot reference local("Arial"), and a second fontFamilies entry would show in the font picker. See AGENTS.md Theme-First Approach.
+@font-face {
+	font-family: "Lexend Fallback";
+	font-style: normal;
+	font-weight: 200 500;
+	src: local("Arial");
+	size-adjust: 110.9%;
+	ascent-override: 90.2%;
+	descent-override: 22.6%;
+	line-gap-override: 0%;
+}
+
+// Lexend, semibold and bold (600-700), against Arial Bold.
+// JSON limitation: theme.json fontFace wraps every src in url() so it cannot reference local("Arial"), and a second fontFamilies entry would show in the font picker. See AGENTS.md Theme-First Approach.
+@font-face {
+	font-family: "Lexend Fallback";
+	font-style: normal;
+	font-weight: 600 700;
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	size-adjust: 107.4%;
+	ascent-override: 93.1%;
+	descent-override: 23.3%;
+	line-gap-override: 0%;
+}
+
+// Lexend, extra bold and black (800-900), against Arial Bold.
+// JSON limitation: theme.json fontFace wraps every src in url() so it cannot reference local("Arial"), and a second fontFamilies entry would show in the font picker. See AGENTS.md Theme-First Approach.
+@font-face {
+	font-family: "Lexend Fallback";
+	font-style: normal;
+	font-weight: 800 900;
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	size-adjust: 111%;
+	ascent-override: 90.1%;
+	descent-override: 22.5%;
+	line-gap-override: 0%;
+}
+
+// Manrope, regular weights (200-500), against Arial.
+// JSON limitation: theme.json fontFace wraps every src in url() so it cannot reference local("Arial"), and a second fontFamilies entry would show in the font picker. See AGENTS.md Theme-First Approach.
+@font-face {
+	font-family: "Manrope Fallback";
+	font-style: normal;
+	font-weight: 200 500;
+	src: local("Arial");
+	size-adjust: 104.2%;
+	ascent-override: 102.3%;
+	descent-override: 28.8%;
+	line-gap-override: 0%;
+}
+
+// Manrope, semibold to extra bold (600-800), against Arial Bold.
+// JSON limitation: theme.json fontFace wraps every src in url() so it cannot reference local("Arial"), and a second fontFamilies entry would show in the font picker. See AGENTS.md Theme-First Approach.
+@font-face {
+	font-family: "Manrope Fallback";
+	font-style: normal;
+	font-weight: 600 800;
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	size-adjust: 101.3%;
+	ascent-override: 105.2%;
+	descent-override: 29.6%;
+	line-gap-override: 0%;
+}

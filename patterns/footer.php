@@ -4,14 +4,14 @@
  * Slug: ls-theme/footer
  * Categories: footer
  * Block Types: core/template-part/footer
- * Description: Full site footer — company summary with proof points, 5-section link grid mirroring the header nav, and legal/social bottom bar. Core-block fallbacks: core/image x2 for the logo (core/site-logo cannot swap by colour scheme), core/group + core/paragraph for the proof cards and availability badge (no semantic core equivalent), core/paragraph links for the nav lists.
+ * Description: Full site footer — company summary with proof points, 5-section link grid mirroring the header nav, and legal/social bottom bar with the light/dark mode switcher (ls-theme/mode-switcher). Core-block fallbacks: core/image x2 for the logo (core/site-logo cannot swap by colour scheme), core/group + core/paragraph for the proof cards and availability badge (no semantic core equivalent), core/paragraph links for the nav lists.
  *
  * @package ls-theme
  */
 
 ?>
 
-<!-- wp:group {"tagName":"footer","metadata":{"patternName":"ls-theme/footer","name":"Footer","description":"Full site footer — company summary with proof points, 5-section link grid mirroring the header nav, and legal/social bottom bar. Core-block fallbacks: core/image x2 for the logo (core/site-logo cannot swap by colour scheme), core/group + core/paragraph for the proof cards and availability badge (no semantic core equivalent), core/paragraph links for the nav lists.","categories":["footer"]},"className":"site-footer","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","right":"var:preset|spacing|60","bottom":"var:preset|spacing|80","left":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"footer","metadata":{"patternName":"ls-theme/footer","name":"Footer","description":"Full site footer — company summary with proof points, 5-section link grid mirroring the header nav, and legal/social bottom bar with the light/dark mode switcher (ls-theme/mode-switcher). Core-block fallbacks: core/image x2 for the logo (core/site-logo cannot swap by colour scheme), core/group + core/paragraph for the proof cards and availability badge (no semantic core equivalent), core/paragraph links for the nav lists.","categories":["footer"]},"className":"site-footer","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","right":"var:preset|spacing|60","bottom":"var:preset|spacing|80","left":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <footer class="wp-block-group site-footer" style="padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--60)"><!-- wp:columns {"align":"wide","className":"site-footer__columns","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|80"}}}} -->
 <div class="wp-block-columns alignwide site-footer__columns"><!-- wp:column {"width":"35%","style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
 <div class="wp-block-column" style="flex-basis:35%"><!-- wp:pattern {"slug":"ls-theme/site-logo-switcher"} /-->
@@ -276,11 +276,17 @@ echo esc_html( sprintf( __( '© %s LightSpeedWP.agency. All rights reserved.', '
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:social-links {"size":"has-normal-icon-size","openInNewTab":true,"className":"ls-footer-social","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|10","left":"var:preset|spacing|10"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<!-- wp:group {"className":"ls-footer-actions","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group ls-footer-actions"><!-- wp:social-links {"size":"has-normal-icon-size","openInNewTab":true,"className":"ls-footer-social","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|10","left":"var:preset|spacing|10"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <ul class="wp-block-social-links has-normal-icon-size ls-footer-social"><!-- wp:social-link {"url":"https://www.linkedin.com/company/lightspeedwp","service":"linkedin"} /-->
 <!-- wp:social-link {"url":"https://github.com/lightspeedwp","service":"github"} /-->
 <!-- wp:social-link {"url":"https://www.facebook.com/lightspeedwpdev","service":"facebook"} /-->
 <!-- wp:social-link {"url":"https://www.instagram.com/lightspeedwpdev/","service":"instagram"} /--></ul>
-<!-- /wp:social-links --></div>
+<!-- /wp:social-links -->
+
+<!-- wp:group {"className":"ls-footer-preferences","style":{"border":{"left":{"color":"var:custom|color|border|card","width":"1px","style":"solid"}},"spacing":{"padding":{"left":"var:preset|spacing|20"}}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group ls-footer-preferences" style="border-left-color:var(--wp--custom--color--border--card);border-left-style:solid;border-left-width:1px;padding-left:var(--wp--preset--spacing--20)"><!-- wp:pattern {"slug":"ls-theme/mode-switcher"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></footer>
 <!-- /wp:group -->
