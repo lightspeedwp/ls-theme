@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Light/dark mode switcher in the header, footer and mobile menu, using the `ls-plugin/style-switcher` block through a shared `ls-theme/mode-switcher` pattern. The footer switcher sits at the end of the bottom bar after the social icons. The header switcher sits between search and "Start a project" and is hidden below the 1024px menu breakpoint, where the mobile menu carries its own copy. Styled as an inset pill with a sliding knob in `src/scss/structural/_mode-switcher.scss`. Requires the `ls-plugin` fix that makes dark mode render correctly (LSA-186).
+- Light/dark mode switcher in the header, footer and mobile menu, using the `ls-plugin/style-switcher` block through a shared `ls-theme/mode-switcher` pattern. The footer switcher sits at the end of the bottom bar after the social icons. The header switcher sits between search and "Start a project" and is hidden below the 1024px menu breakpoint, where the mobile menu carries its own copy. Styled as an inset pill with a sliding knob in `src/scss/structural/_mode-switcher.scss`. Requires the `ls-plugin` fix that makes dark mode render correctly (LSA-186). ([#227](https://github.com/lightspeedwp/ls-theme/pull/227))
 - Dependabot configuration for npm, Composer and GitHub Actions updates. ([#213](https://github.com/lightspeedwp/ls-theme/pull/213))
 
 ### Changed
