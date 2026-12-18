@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI: GitHub Actions references in all workflows are pinned to full commit SHAs with version comments (`checkout` v7, `setup-node` v7, `cache` v6, `setup-php` v2, `action-gh-release` v3) so a moved tag cannot change what runs.
 - Development tooling: `stylelint` 18 with `@wordpress/stylelint-config` 28 and `stylelint-scss` 7.5 (the upstream config now supports stylelint 18), `glob` 15.0.8 and `@playwright/test` 1.66.1; `engines.node` now matches the Node versions these tools support. Supersedes the blocked `stylelint` 18 bump. ([#219](https://github.com/lightspeedwp/ls-theme/pull/219))
 - Development tooling: npm dev dependencies updated, including `glob` 11 to 15; GitHub Actions updated to current majors (`checkout` v7, `setup-node` v7, `cache` v6, `action-gh-release` v3); `.nvmrc` moved from Node 20 to Node 26; the CI PHP pin moved from 8.2 to 8.5. ([#212](https://github.com/lightspeedwp/ls-theme/pull/212), [#221](https://github.com/lightspeedwp/ls-theme/pull/221))
 - Theme version bumped to 1.0.2 in `style.css`, `readme.txt`, `VERSION` and `package.json`. ([#222](https://github.com/lightspeedwp/ls-theme/pull/222))
