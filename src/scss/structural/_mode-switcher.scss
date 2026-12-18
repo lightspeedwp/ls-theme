@@ -1,0 +1,148 @@
+
+/********** Mode Switcher (light/dark toggle) **********/
+
+/*
+ * Skin for the ls-plugin/style-switcher block (.ls-mode-switcher): a soft inset track with a round
+ * knob that slides across, as in the design reference. The plugin owns the behaviour and the
+ * default look; this partial re-skins it so the header, footer and mobile menu share one control.
+ *
+ * Colours: track and shadows use semantic tokens that switch with styles/dark.json. The knob uses
+ * surface-highlight, which is the light base colour in both modes, so the sun (warm-700) and moon
+ * (brand-600) icons sit on a light surface in both modes and keep >= 3:1 contrast (WCAG 1.4.11).
+ * The plugin sizes everything from --icon-size; here the knob size comes from --ls-mode-knob-size
+ * (default: the tap-target token) and everything else is derived from it.
+ */
+// JSON limitation: a third-party block's nested descendant selectors (track, knob, icons), the ::after
+// faded-icon pseudo-element, the :focus-visible sibling state and the dark-mode class state have no
+// theme.json key — see AGENTS.md Theme-First Approach
+.wp-block-ls-plugin-style-switcher.ls-mode-switcher {
+  --ls-mode-knob: var(--ls-mode-knob-size, var(--wp--custom--spacing--tap-target-min));
+  --ls-mode-track-width: calc(var(--ls-mode-knob) * 1.75);
+  --ls-mode-track-height: calc(var(--ls-mode-knob) * 0.62);
+  --icon-size: calc(var(--ls-mode-knob) * 0.5);
+  --ls-mode-shadow: color-mix(in srgb, var(--wp--custom--color--text--default) 22%, transparent);
+  --ls-mode-faded-icon: var(--wp--custom--color--text--subtle);
+
+  display: block;
+
+  .wp-block-ls-plugin-style-switcher__track {
+    box-sizing: content-box;
+    width: var(--ls-mode-track-width);
+    height: var(--ls-mode-track-height);
+    margin-block: calc((var(--ls-mode-knob) - var(--ls-mode-track-height)) / 2);
+    padding: 0;
+    background: var(--wp--custom--color--surface--card-raised);
+    box-shadow:
+      inset 0 2px 5px var(--ls-mode-shadow),
+      0 1px 0 var(--wp--custom--color--surface--highlight);
+
+    &:not(.has-background),
+    &:not(.has-background):hover {
+      background: var(--wp--custom--color--surface--card-raised);
+    }
+
+    // Faded icon for the mode the knob is NOT showing: moon in light mode, sun in dark mode.
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: calc(var(--icon-size) * 0.45);
+      width: var(--icon-size);
+      height: var(--icon-size);
+      translate: 0 -50%;
+      background-color: var(--ls-mode-faded-icon);
+      opacity: 0.55;
+      mask: var(--ls-mode-icon-moon) center / contain no-repeat;
+    }
+  }
+
+  .wp-block-ls-plugin-style-switcher__selector {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 1;
+    width: var(--ls-mode-knob);
+    height: var(--ls-mode-knob);
+    margin-top: calc(var(--ls-mode-knob) / -2);
+    background: var(--wp--custom--color--surface--highlight);
+    box-shadow:
+      0 3px 8px var(--ls-mode-shadow),
+      0 0 0 1px var(--wp--custom--color--border--card);
+  }
+
+  .wp-block-ls-plugin-style-switcher__icon--light {
+    color: var(--wp--preset--color--warm-700);
+  }
+
+  .wp-block-ls-plugin-style-switcher__icon--dark {
+    color: var(--wp--preset--color--brand-600);
+  }
+
+  .wp-block-ls-plugin-style-switcher__input:focus-visible + .wp-block-ls-plugin-style-switcher__track {
+    outline: 2px solid var(--wp--custom--color--focus--ring);
+    outline-offset: 3px;
+  }
+}
+
+// JSON limitation: the knob position and faded icon swap key off the html/body .dark-mode class set by
+// ls-plugin, which theme.json cannot select — see AGENTS.md Theme-First Approach
+html.dark-mode,
+body.dark-mode {
+
+  .wp-block-ls-plugin-style-switcher.ls-mode-switcher {
+
+    .wp-block-ls-plugin-style-switcher__input + .wp-block-ls-plugin-style-switcher__track {
+
+      .wp-block-ls-plugin-style-switcher__selector {
+        transform: translateX(calc(var(--ls-mode-track-width) - var(--ls-mode-knob)));
+      }
+
+      &::after {
+        right: auto;
+        left: calc(var(--icon-size) * 0.45);
+        mask-image: var(--ls-mode-icon-sun);
+      }
+    }
+  }
+}
+
+// JSON limitation: custom properties holding url() mask images for the ::after pseudo-element — see
+// AGENTS.md Theme-First Approach. Mask images for the faded icons (same paths as the block's sun and moon icons).
+.wp-block-ls-plugin-style-switcher.ls-mode-switcher {
+  --ls-mode-icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0V2Zm0 19a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Zm6.777-16.777a1 1 0 0 1 0 1.414l-.71.71a1 1 0 1 1-1.414-1.414l.71-.71a1 1 0 0 1 1.414 0ZM6.347 19.067a1 1 0 1 0-1.414-1.414l-.71.71a1 1 0 1 0 1.414 1.414l.71-.71ZM20 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM2 11a1 1 0 1 0 0 2h1a1 1 0 1 0 0-2H2Zm15.653 6.653a1 1 0 0 1 1.414 0l.71.71a1 1 0 0 1-1.414 1.414l-.71-.71a1 1 0 0 1 0-1.414ZM5.637 4.223a1 1 0 1 0-1.414 1.414l.71.71a1 1 0 0 0 1.414-1.414l-.71-.71Zm2.12 3.534a6 6 0 1 1 8.486 8.486 6 6 0 0 1-8.486-8.486Z'/%3E%3C/svg%3E");
+  --ls-mode-icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.056 3.6a1 1 0 0 0-.908-1.564c-5.123.434-9.144 4.728-9.144 9.962 0 5.522 4.476 9.998 9.998 9.998 5.234 0 9.528-4.021 9.962-9.144a1 1 0 0 0-1.564-.908A6 6 0 0 1 12.055 3.6Z'/%3E%3C/svg%3E");
+}
+
+/*
+ * Placement. Header: sits between the search and the CTA from the desktop menu breakpoint up; the
+ * mobile menu carries its own copy below that, so the header stays uncluttered on small screens.
+ * Footer: the preferences group sits after the social icons with a divider, and drops onto its
+ * own row on small screens.
+ */
+.site-header__mode-switch {
+  --ls-mode-knob-size: 2.25rem;
+}
+
+// JSON limitation: @media is stripped from the styles/**.json css field — see AGENTS.md Theme-First Approach
+@media (max-width: 1023.98px) {
+
+  // Two classes: core's .is-layout-flex (display: flex) would otherwise win on source order.
+  .site-header__actions .site-header__mode-switch {
+    display: none;
+  }
+}
+
+// JSON limitation: @media is stripped from the styles/**.json css field — see AGENTS.md Theme-First Approach
+@media (max-width: 599.98px) {
+
+  .ls-footer-actions {
+    flex-wrap: wrap;
+  }
+
+  .ls-footer-preferences {
+    flex-basis: 100%;
+    // !important: the divider and padding are inline block-supports styles, which beat stylesheet rules.
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+}
