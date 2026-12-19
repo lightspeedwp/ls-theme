@@ -2,3 +2,4 @@ tests/
 .agents/
 .claude/
 .specify/
+.env.example

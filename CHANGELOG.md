@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.2] - 2026-12-19
+
+### Changed
+
+- CI: GitHub Actions references in all workflows are pinned to full commit SHAs with version comments (`checkout` v7, `setup-node` v7, `cache` v6, `setup-php` v2, `action-gh-release` v3) so a moved tag cannot change what runs. ([#231](https://github.com/lightspeedwp/ls-theme/pull/231))
+- Development tooling: `stylelint` 18 with `@wordpress/stylelint-config` 28 and `stylelint-scss` 7.5 (the upstream config now supports stylelint 18), `glob` 15.0.8 and `@playwright/test` 1.66.1; `engines.node` now matches the Node versions these tools support. ([#230](https://github.com/lightspeedwp/ls-theme/pull/230))
+
+### Fixed
+
+- Deploy: `.env.example` is no longer shipped to the hosting server. It is added to `.distignore`, because the hosting deploy tool refuses a release that contains it. No functional change to the theme. See LSA-186. ([#232](https://github.com/lightspeedwp/ls-theme/pull/232))
+
+---
+
 ## [1.1.1] - 2026-12-18
 
 ### Changed
@@ -632,6 +645,7 @@ This is the first stable release. It replaces the 0.1.0 scaffold with a full sit
 
 ---
 
-[Unreleased]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/lightspeedwp/ls-theme/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/lightspeedwp/ls-theme/compare/v1.1.1...v1.1.2
 [1.0.1]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lightspeedwp/ls-theme/releases/tag/v1.0.0
