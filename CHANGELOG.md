@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.1.2] - 2026-12-19
+
+### Changed
+
+- CI: GitHub Actions references in all workflows are pinned to full commit SHAs with version comments (`checkout` v7, `setup-node` v7, `cache` v6, `setup-php` v2, `action-gh-release` v3) so a moved tag cannot change what runs. ([#231](https://github.com/lightspeedwp/ls-theme/pull/231))
+- Development tooling: `stylelint` 18 with `@wordpress/stylelint-config` 28 and `stylelint-scss` 7.5 (the upstream config now supports stylelint 18), `glob` 15.0.8 and `@playwright/test` 1.66.1; `engines.node` now matches the Node versions these tools support. ([#230](https://github.com/lightspeedwp/ls-theme/pull/230))
+
+### Fixed
+
+- Deploy: `.env.example` is no longer shipped to the hosting server. It is added to `.distignore`, because the hosting deploy tool refuses a release that contains it. No functional change to the theme. See LSA-186. ([#232](https://github.com/lightspeedwp/ls-theme/pull/232))
+
+---
+
+## [1.1.1] - 2026-12-18
+
+### Changed
+
+- Added a `.distignore` that leaves `tests/` and the development folders `.agents/`, `.claude/` and `.specify/` out of the deployed theme, so the hosting deploy tool no longer blocks the release on the Playwright test files. No functional change. See LSA-186.
+
+---
+
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Light/dark mode switcher in the header, footer and mobile menu, using the `ls-plugin/style-switcher` block through a shared `ls-theme/mode-switcher` pattern. The footer switcher sits at the end of the bottom bar after the social icons. The header switcher sits between search and "Start a project" and is hidden below the 1024px menu breakpoint, where the mobile menu carries its own copy. Styled as an inset pill with a sliding knob in `src/scss/structural/_mode-switcher.scss`. Requires the `ls-plugin` fix that makes dark mode render correctly (LSA-186). ([#227](https://github.com/lightspeedwp/ls-theme/pull/227))
@@ -16,14 +41,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI: GitHub Actions references in all workflows are pinned to full commit SHAs with version comments (`checkout` v7, `setup-node` v7, `cache` v6, `setup-php` v2, `action-gh-release` v3) so a moved tag cannot change what runs. ([#231](https://github.com/lightspeedwp/ls-theme/pull/231))
-- Development tooling: `stylelint` 18 with `@wordpress/stylelint-config` 28 and `stylelint-scss` 7.5 (the upstream config now supports stylelint 18), `glob` 15.0.8 and `@playwright/test` 1.66.1; `engines.node` now matches the Node versions these tools support. Supersedes the blocked `stylelint` 18 bump. ([#219](https://github.com/lightspeedwp/ls-theme/pull/219))
 - Development tooling: npm dev dependencies updated, including `glob` 11 to 15; GitHub Actions updated to current majors (`checkout` v7, `setup-node` v7, `cache` v6, `action-gh-release` v3); `.nvmrc` moved from Node 20 to Node 26; the CI PHP pin moved from 8.2 to 8.5. ([#212](https://github.com/lightspeedwp/ls-theme/pull/212), [#221](https://github.com/lightspeedwp/ls-theme/pull/221))
 - Theme version bumped to 1.0.2 in `style.css`, `readme.txt`, `VERSION` and `package.json`. ([#222](https://github.com/lightspeedwp/ls-theme/pull/222))
 
 ### Fixed
 
-- Deploy: `.env.example` and the development folders `tests/`, `.agents/`, `.claude/` and `.specify/` are no longer shipped to the hosting server. A new `.distignore` lists them. The hosting deploy tool refuses a release that contains `.env.example` or `tests/` specs, so v1.1.0 and v1.1.1 could not be deployed to the live site. (LSA-186)
 - Work and Blog filter pages: URLs opened through the taxonomy filter, such as `/work/?query-0-page=1&filter-0-project-group=woocommerce`, are now marked `noindex, follow` for search engines. Their canonical already pointed at the clean page. This keeps the filtered copies out of search results. Added in `inc/filter-urls-noindex.php`. (LSA-263, [#210](https://github.com/lightspeedwp/ls-theme/pull/210))
 - Page loading: headings and body text no longer jump when the Lexend and Manrope web fonts finish loading. A size-matched fallback font is used until then, which removes the layout shift on pages such as About History (about 0.21 down to 0 on mobile). ([#211](https://github.com/lightspeedwp/ls-theme/pull/211), LSA-263)
 - `src/scss/structural/phase-link-card-grid.scss`: removed an empty `//` comment line so `npm run lint:scss` exits cleanly. ([#222](https://github.com/lightspeedwp/ls-theme/pull/222))
@@ -623,6 +645,7 @@ This is the first stable release. It replaces the 0.1.0 scaffold with a full sit
 
 ---
 
-[Unreleased]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/lightspeedwp/ls-theme/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/lightspeedwp/ls-theme/compare/v1.1.1...v1.1.2
 [1.0.1]: https://github.com/lightspeedwp/ls-theme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lightspeedwp/ls-theme/releases/tag/v1.0.0
