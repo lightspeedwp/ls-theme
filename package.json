@@ -27,7 +27,7 @@
 		"dotenv": "^18.0.10",
 		"glob": "^15.0.8",
 		"lefthook": "^2.3.3",
-		"sass": "^1.99.0",
+		"sass": "^2.2.0",
 		"stylelint": "^18.2.0",
 		"stylelint-scss": "^7.5.0"
 	},
